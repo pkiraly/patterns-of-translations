@@ -1,6 +1,7 @@
 <?php
 
 const LN = "\n";
+const TAB = "\t";
 const ROWS = 100;
 const BASE_URL = 'http://localhost:8983/solr/mokka/select';
 // %20OR%201979%20OR%201990
@@ -59,7 +60,7 @@ do {
 
     if (!isset($all[$hunTitle]))
       $all[$hunTitle] = [];
-    $all[$hunTitle][] = implode('\t', $values);
+    $all[$hunTitle][] = implode(TAB, $values);
   }
   $start += ROWS;
 } while ($start <= $total);
