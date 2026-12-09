@@ -9,7 +9,7 @@ const AUTHOR_FULL = 'Mikszáth Kálmán';
 const AUTHOR = 'Molnár';
 const LANGUAGE = 'Polish';
 const DATA_ELEMENTS_TO_RETURN = '240$a,245$a,245$c,246$a,247$a,260$a,260$b,260$c,300$a,338$a,773$t,773$g';
-$dataElements = parseDataElementsToReturn();
+$dataElements = parseDataElementsToReturn(DATA_ELEMENTS_TO_RETURN);
 
 $AUTHOR = $argv[1];
 echo ': ', $AUTHOR, LN;
@@ -52,6 +52,7 @@ do {
     $record = json_decode($doc->record_sni);
     echo sprintf('"%s"', substr($record->{'008'}, 35, 3)), LN;
     $values = extractValues($record, $dataElements);
+    echo json_encode(extractHunTitle($record)), LN;
     // for (['246$a', '247$a'] as )
     $hunTitle = cleanTitle($values['246$a']);
 
@@ -72,6 +73,29 @@ ksort($all);
 foreach ($all as $title => $records) {
   echo '# ', (empty($title) ? '---' : join(' || ', $titles[$title])), LN;
   echo join(LN, $records), LN;
+}
+
+function extractHunTitle($record) {
+  $data = [];
+  $elements = parseDataElementsToReturn('240$a,246$a,247$a,500$a');
+  foreach ($elements as $tag => $subfieldsList) {
+    if (isset($record->$tag)) {
+      foreach ($record->$tag as $field) {
+        foreach ($subfieldsList as $code => $label) {
+          if (isset($field->subfields->{$code})) {
+            if (!isset($data[$label]))
+              $data[$label] = ['--'];
+            if (is_array($field->subfields->{$code}))
+              foreach ($field->subfields->{$code} as $value)
+                $data[$label][] = $value;
+            else
+              $data[$label][] = $field->subfields->{$code};
+          }
+        }
+      }
+    }
+  }
+  return $data;
 }
 
 function cleanTitle($title): string {
@@ -135,8 +159,8 @@ function flatAndOrderValues($dataElements, array $data): array {
   return $ordered;
 }
 
-function parseDataElementsToReturn(): stdClass {
-  $blocks = explode(',', DATA_ELEMENTS_TO_RETURN);
+function parseDataElementsToReturn($marcspecList): stdClass {
+  $blocks = explode(',', $marcspecList);
   $elements = (object)[
     'raw' => array_merge(['001'], $blocks),
     'parsed' => []
