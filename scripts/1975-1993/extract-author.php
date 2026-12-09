@@ -16,7 +16,7 @@ echo ': ', $AUTHOR, LN;
 $FIXED_PARAMETERS = '?fl=record_sni'
   . '&q=' . urlencode(
       sprintf(
-        '100a_MainPersonalName_personalName_ss:(%s) OR 245c_Title_responsibilityStatement_tt:(%s)',
+        'bib100a_MainPersonalName_personalName_tt:(%s) OR bib245c_Title_responsibilityStatement_tt:(%s)',
          $AUTHOR, $AUTHOR))
   . '&fq=' . urlencode('NOT bib008all35_GeneralInformation_language_ss:("Hungarian" OR "Multiple languages" OR "    " OR "Undetermined")')
   . '&fq=' . urlencode('bib008all07_GeneralInformation_date1_tt:[1975 TO 1993]')
