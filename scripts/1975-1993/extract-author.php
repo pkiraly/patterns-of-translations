@@ -59,7 +59,7 @@ do {
 
     if (!isset($all[$hunTitle]))
       $all[$hunTitle] = [];
-    $all[$hunTitle][] = implode('||', $values);
+    $all[$hunTitle][] = implode('\t', $values);
   }
   $start += ROWS;
 } while ($start <= $total);
