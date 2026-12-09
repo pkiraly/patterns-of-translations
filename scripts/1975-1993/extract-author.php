@@ -8,7 +8,7 @@ const BASE_URL = 'http://localhost:8983/solr/mokka/select';
 const AUTHOR_FULL = 'Mikszáth Kálmán';
 const AUTHOR = 'Molnár';
 const LANGUAGE = 'Polish';
-const DATA_ELEMENTS_TO_RETURN = '245$a,245$c,246$a,260$a,260$b,260$c,300$a,338$a,773$t,773$g';
+const DATA_ELEMENTS_TO_RETURN = '245$a,245$c,246$a,247$a,260$a,260$b,260$c,300$a,338$a,773$t,773$g';
 $dataElements = parseDataElementsToReturn();
 
 $AUTHOR = $argv[1];
@@ -51,6 +51,7 @@ do {
     // echo $doc->record_sni, LN;
     $record = json_decode($doc->record_sni);
     $values = extractValues($record, $dataElements);
+    // for (['246$a', '247$a'] as )
     $hunTitle = cleanTitle($values['246$a']);
 
     if (!isset($titles[$hunTitle]))
