@@ -50,6 +50,7 @@ do {
   foreach ($result->response->docs as $doc) {
     // echo $doc->record_sni, LN;
     $record = json_decode($doc->record_sni);
+    echo json_encode($record['008']), LN;
     $values = extractValues($record, $dataElements);
     // for (['246$a', '247$a'] as )
     $hunTitle = cleanTitle($values['246$a']);
